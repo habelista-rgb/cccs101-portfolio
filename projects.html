@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects | Hanz Andrei Belista CCCS 101 E-Portfolio</title>
+  <meta name="description" content="CCCS 101 e-portfolio of Hanz Andrei Belista: computing artifacts, research, and reflections.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <p class="site-title">Hanz Andrei Belista | CCCS 101 E-Portfolio</p>
+      <nav aria-label="Main navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="projects.html" class="active" aria-current="page">Projects</a></li>
+          <li><a href="domains.html">Domains</a></li>
+          <li><a href="reflections.html">Reflections</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main-content">
+    <h1>Projects: curated artifacts</h1>
+    <p class="lede">Each card shows the work itself, what I did, and what I learned. The sample items below show the required pattern: replace them with your own laboratory work.</p>
+
+    <section id="computational-thinking" aria-labelledby="ct-title">
+      <h2 id="ct-title">Computational thinking</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>Flowchart: finding the largest number</h3>
+          <p class="artifact-meta">Source: Computational thinking activity [replace]. Type: flowchart (image). Skills: decomposition, decision logic, loops.</p>
+          <figure>
+            <img src="assets/images/flowchart-find-largest.svg" alt="Flowchart that starts with max set to the first list item, then loops while i is at most n, replaces max whenever list[i] is bigger, increments i, and finally outputs max." width="1000" height="563">
+            <figcaption>Figure 1. Loop-and-compare logic for finding the largest value in a list.</figcaption>
+          </figure>
+          <p><strong>What I did:</strong> I broke the problem into set-up, a repeated comparison, and an output step, then drew each decision as a yes or no branch. [Replace with your own sentence.]</p>
+          <p><strong>What I learned:</strong> [Write one specific insight, for example: I forgot to update i, which showed me why a loop needs a step that moves it toward its end.]</p>
+        </article>
+        <article class="card">
+          <h3>Pseudocode: linear search</h3>
+          <p class="artifact-meta">Source: Computational thinking activity [replace]. Type: algorithm (text). Skills: abstraction, algorithm design, tracing.</p>
+          <pre><code>FUNCTION linearSearch(list, target)
+  FOR i FROM 1 TO length(list)
+    IF list[i] = target THEN
+      RETURN i
+    END IF
+  END FOR
+  RETURN -1            // target not found
+END FUNCTION
+
+// Worst case: the loop runs n times, so n comparisons.
+// Tracing: list = [4, 9, 2], target = 2  =&gt;  returns 3.
+// Condition check: i &lt;= length(list) &amp;&amp; list[i] != target</code></pre>
+          <p><strong>What I did:</strong> I wrote the steps in plain structured text and traced them by hand with a three-item list. [Replace with your own sentence.]</p>
+          <p><strong>What I learned:</strong> [Write one specific insight, for example: returning -1 only after the loop ends taught me that failure must be handled separately from success.]</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="systems-cli" aria-labelledby="sys-title">
+      <h2 id="sys-title">Systems and command line</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>Binary and hexadecimal conversion</h3>
+          <p class="artifact-meta">Source: Data representation laboratory [replace]. Type: worked example (image). Skills: number systems, place value, ASCII.</p>
+          <figure>
+            <img src="assets/images/binary-to-decimal.svg" alt="Eight binary place values from 128 down to 1 above the bits 01001011, with the 64, 8, 2 and 1 positions highlighted, summing to 75, hexadecimal 4B, and the ASCII letter K." width="1000" height="560">
+            <figcaption>Figure 2. Converting 01001011 to decimal by adding only the place values that hold a 1.</figcaption>
+          </figure>
+          <p><strong>What I did:</strong> I converted a byte to decimal, hexadecimal, and a character to see one value in three forms. [Replace with your own sentence.]</p>
+          <p><strong>What I learned:</strong> [Write one specific insight, for example: grouping bits in fours makes hexadecimal quick to read.]</p>
+        </article>
+        <article class="card">
+          <h3>Command-line navigation log</h3>
+          <p class="artifact-meta">Source: Command-line laboratory [replace]. Type: terminal session (text). Skills: file system navigation, safe commands.</p>
+          <figure>
+            <pre><code>$ pwd
+/home/student/FP_Lastname
+$ mkdir evidence
+$ ls -l
+$ cd cccs101-portfolio
+$ git log --oneline</code></pre>
+            <figcaption>Figure 3. Commands used to create the project folder and check the Git history (replace with your own session).</figcaption>
+          </figure>
+          <p><strong>What I did:</strong> I created folders, moved between them, and listed contents with the command line instead of a file manager. [Replace with your own sentence.]</p>
+          <p><strong>What I learned:</strong> [Write one specific insight, for example: the working directory decides where a command acts, so pwd is my first check.]</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="networking-security" aria-labelledby="net-title">
+      <h2 id="net-title">Networking and security</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>Home network map</h3>
+          <p class="artifact-meta">Source: Networking laboratory [replace]. Type: network diagram (image). Skills: IP addressing, DHCP, NAT, topology.</p>
+          <figure>
+            <img src="assets/images/network-home-lan.svg" alt="Network diagram showing the Internet connected to a home router, which connects a laptop by Ethernet and a phone and a printer by Wi-Fi, each with a private 192.168.1.x address." width="1000" height="575">
+            <figcaption>Figure 4. A small home network. The router gives private addresses and shares one public address.</figcaption>
+          </figure>
+          <p><strong>What I did:</strong> I mapped the devices at [a real place you know], labelled their private addresses, and marked where the router does DHCP and NAT. [Replace with your own sentence.]</p>
+          <p><strong>What I learned:</strong> [Write one specific insight, for example: devices inside a LAN share one public IP address because of NAT.]</p>
+        </article>
+        <article class="card">
+          <h3>Account security checklist</h3>
+          <p class="artifact-meta">Source: Cybersecurity activity [replace]. Type: checklist (text). Skills: authentication, risk assessment, safe habits.</p>
+          <figure>
+            <ul>
+              <li>Unique passphrase of 14 or more characters for each important account</li>
+              <li>Multi-factor authentication turned on for email and social media</li>
+              <li>Software updates installed within a week</li>
+              <li>Links checked before clicking: sender, domain, urgency</li>
+            </ul>
+            <figcaption>Figure 5. Personal security checklist (replace with the one you actually made).</figcaption>
+          </figure>
+          <p><strong>What I did:</strong> I audited my own accounts against this list and fixed the ones that failed. [Replace with your own sentence.]</p>
+          <p><strong>What I learned:</strong> [Write one specific insight, for example: a long passphrase protects better than a short complex password.]</p>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <p>&copy; 2026 Hanz Andrei Belista. Built for CCCS 101, Introduction to Computing. <a href="#main-content">Back to top</a></p>
+  </footer>
+</body>
+</html>
