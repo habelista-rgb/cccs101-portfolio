@@ -101,6 +101,13 @@ pre { background: #0d0f3a; color: #e6ecff; padding: 1rem; border: 3px solid var(
 code { font-family: var(--font-mono); font-size: 0.95rem; }
 p code, li code { background: var(--color-tint); padding: 0.1rem 0.35rem; color: var(--color-ink); }
 
+/* ===== Long artifact cards ===== */
+.grid.one { grid-template-columns: 1fr; }
+.card h4 { font-family: var(--font-pixel); font-size: 0.7rem; line-height: 1.6; margin: 1.5rem 0 0.6rem; color: var(--color-primary); }
+.card ol, .card ul { margin: 0 0 1rem; padding-left: 1.4rem; }
+figure.flowchart img { max-width: 36rem; margin-inline: auto; }
+figure.flowchart figcaption { text-align: center; }
+
 /* ===== Tables (E3) ===== */
 .table-scroll { overflow-x: auto; max-width: 100%; border: var(--px) solid var(--color-border); background: var(--color-surface); color: var(--color-ink); box-shadow: 6px 6px 0 var(--color-border); }
 table { border-collapse: collapse; width: 100%; min-width: 30rem; }

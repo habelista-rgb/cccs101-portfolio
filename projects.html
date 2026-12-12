@@ -29,101 +29,207 @@
   </header>
   <main id="main-content">
     <h1>Projects: curated artifacts</h1>
-    <p class="lede">Each card shows the work itself, what I did, and what I learned. The sample items below show the required pattern: replace them with your own laboratory work.</p>
+    <p class="lede">Each card shows the work itself, what I did, and what I learned.</p>
 
     <section id="computational-thinking" aria-labelledby="ct-title">
       <h2 id="ct-title">Computational thinking</h2>
-      <div class="grid">
-        <article class="card">
-          <h3>Flowchart: finding the largest number</h3>
-          <p class="artifact-meta">Source: Computational thinking activity [replace]. Type: flowchart (image). Skills: decomposition, decision logic, loops.</p>
-          <figure>
-            <img src="assets/images/flowchart-find-largest.svg" alt="Flowchart that starts with max set to the first list item, then loops while i is at most n, replaces max whenever list[i] is bigger, increments i, and finally outputs max." width="1000" height="563">
-            <figcaption>Figure 1. Loop-and-compare logic for finding the largest value in a list.</figcaption>
-          </figure>
-          <p><strong>What I did:</strong> I broke the problem into set-up, a repeated comparison, and an output step, then drew each decision as a yes or no branch. [Replace with your own sentence.]</p>
-          <p><strong>What I learned:</strong> [Write one specific insight, for example: I forgot to update i, which showed me why a loop needs a step that moves it toward its end.]</p>
+      <div class="grid one">
+
+        <article class="card" id="learning-task-1">
+          <h3>Learning Task 1: Foundations of Computing &amp; Discipline Mapping</h3>
+          <p class="artifact-meta">Source: Learning Task 1, CCCS 101. Type: worksheet (text and table). Skills: computing history, ACM/IEEE disciplines, matching needs to specialists.</p>
+          <div class="table-scroll" role="region" aria-labelledby="lt1-cap" tabindex="0">
+            <table>
+              <caption id="lt1-cap">Scenario matching: which discipline fits each workplace demand</caption>
+              <thead>
+                <tr><th scope="col">Scenario</th><th scope="col">Best-fit discipline</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>A hospital designs custom FPGA sensor chips and low-level firmware for cardiac monitors.</td><td>CE: Computer Engineering</td></tr>
+                <tr><td>A retail bank aligns inventory software with supply chain operations and analyzes financial risk.</td><td>IS: Information Systems</td></tr>
+                <tr><td>A research lab needs mathematical proofs for a post-quantum cryptographic hashing algorithm.</td><td>CS: Computer Science</td></tr>
+                <tr><td>A university configures secure VLANs, deploys directory services, and manages server backups.</td><td>IT: Information Technology</td></tr>
+                <tr><td>A fintech startup sets up CI/CD pipelines and microservices and oversees the full SDLC.</td><td>SE: Software Engineering</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><strong>What I did:</strong> I matched five workplace scenarios to the five ACM/IEEE computing disciplines and explained why Software Engineering fits my own career goals, with Alan Turing's work on algorithms as the historical link.</p>
+          <p><strong>What I learned:</strong></p>
+          <p class="todo">TODO: write one specific insight in your own words.</p>
         </article>
-        <article class="card">
-          <h3>Pseudocode: linear search</h3>
-          <p class="artifact-meta">Source: Computational thinking activity [replace]. Type: algorithm (text). Skills: abstraction, algorithm design, tracing.</p>
-          <pre><code>FUNCTION linearSearch(list, target)
-  FOR i FROM 1 TO length(list)
-    IF list[i] = target THEN
-      RETURN i
+
+        <article class="card" id="problem-1">
+          <h3>Learning Task 2, Problem 1: Municipal water billing</h3>
+          <p class="artifact-meta">Source: Learning Task 2, CCCS 101. Type: algorithm design (pseudocode, flowchart, trace table). Skills: decomposition, tiered conditions, abstraction, desk checking.</p>
+
+          <h4>Decomposition</h4>
+          <ol>
+            <li>Read the water consumption (<code>consumption</code>) and the senior citizen status (<code>is_senior</code>).</li>
+            <li>Set the base charge of PHP 120.00, which covers the first 10 m&sup3;.</li>
+            <li>Calculate the water charges for 11-20 m&sup3;, 21-35 m&sup3;, and above 35 m&sup3;.</li>
+            <li>Add the base fee and the water charges to get the subtotal.</li>
+            <li>If the customer is a senior citizen, take a 5% discount off the subtotal.</li>
+            <li>Add the flat PHP 35.00 environmental and maintenance surcharge to get the final total.</li>
+          </ol>
+
+          <h4>Pattern recognition and abstraction</h4>
+          <ul>
+            <li><strong>Tiered pricing:</strong> the more water used, the higher the rate applied.</li>
+            <li><strong>Conditional discount:</strong> if senior, apply 5% off; otherwise no discount.</li>
+            <li><strong>Step-by-step billing:</strong> water charges, subtotal, senior discount, surcharge, final total.</li>
+            <li><strong>Abstraction:</strong> inputs are <code>consumption</code> (float) and <code>is_senior</code> (boolean); fixed values are <code>BASE_FEE</code>, <code>SURCHARGE</code>, and the tier rates; the output is <code>total_bill</code> (float).</li>
+          </ul>
+
+          <h4>Pseudocode</h4>
+<pre><code>BEGIN MunicipalityWaterBilling
+  // Set fixed fees
+  SET BASE_FEE = 120.00
+  SET SURCHARGE = 35.00
+
+  // Get customer information
+  READ consumption
+  READ is_senior
+
+  // Set water charges to zero
+  SET tier1_charge = 0.00
+  SET tier2_charge = 0.00
+  SET tier3_charge = 0.00
+
+  // Calculate water charges
+  IF consumption &gt; 35 THEN
+    SET tier3_charge = (consumption - 35) * 32.00
+    SET tier2_charge = 15 * 24.00
+    SET tier1_charge = 10 * 18.50
+  ELSE IF consumption &gt; 20 THEN
+    SET tier2_charge = (consumption - 20) * 24.00
+    SET tier1_charge = 10 * 18.50
+  ELSE IF consumption &gt; 10 THEN
+    SET tier1_charge = (consumption - 10) * 18.50
+  ENDIF
+
+  // Calculate subtotal
+  SET subtotal = BASE_FEE + tier1_charge + tier2_charge + tier3_charge
+
+  // Check senior citizen discount
+  IF is_senior == TRUE THEN
+    SET discount = subtotal * 0.05
+  ELSE
+    SET discount = 0.00
+  ENDIF
+
+  // Calculate final payable amount
+  SET total_bill = (subtotal - discount) + SURCHARGE
+
+  PRINT "Total Amount Due: PHP ", total_bill
+END</code></pre>
+
+          <figure class="flowchart">
+            <img src="assets/images/water-billing-flowchart.png" alt="Flowchart of the water billing algorithm. After input and setting the base fee and surcharge, three nested decisions on consumption (over 35, over 20, over 10) lead to the tier 3, tier 2, tier 1, or no tier charge. The paths join at calculate subtotal, then a senior check applies a 5% discount or none, the surcharge is added, and the total is displayed." width="855" height="1949">
+            <figcaption>Figure 1. Flowchart for the water billing algorithm: nested tier checks, then the senior discount, then the surcharge.</figcaption>
+          </figure>
+
+          <h4>Test cases and desk check</h4>
+          <ul>
+            <li><strong>A (8 m&sup3;, not senior):</strong> subtotal = 120.00; total = (120.00 - 0.00) + 35.00 = PHP 155.00.</li>
+            <li><strong>B (28 m&sup3;, senior):</strong> tier 1 = 10 &times; 18.50 = 185.00; tier 2 = (28 - 20) &times; 24.00 = 192.00; subtotal = 497.00; discount = 497.00 &times; 0.05 = 24.85; total = (497.00 - 24.85) + 35.00 = PHP 507.15.</li>
+            <li><strong>C (42 m&sup3;, not senior):</strong> tier 1 = 185.00; tier 2 = 15 &times; 24.00 = 360.00; tier 3 = (42 - 35) &times; 32.00 = 224.00; subtotal = 889.00; total = 889.00 + 35.00 = PHP 924.00.</li>
+          </ul>
+          <div class="table-scroll" role="region" aria-labelledby="wb-cap" tabindex="0">
+            <table>
+              <caption id="wb-cap">Desk check trace table (all amounts in PHP)</caption>
+              <thead>
+                <tr><th scope="col">Test</th><th scope="col">Consumption</th><th scope="col">Senior?</th><th scope="col">Base fee</th><th scope="col">Tier 1</th><th scope="col">Tier 2</th><th scope="col">Tier 3</th><th scope="col">Subtotal</th><th scope="col">Discount</th><th scope="col">Surcharge</th><th scope="col">Total bill</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">A</th><td>8 m&sup3;</td><td>FALSE</td><td>120.00</td><td>0.00</td><td>0.00</td><td>0.00</td><td>120.00</td><td>0.00</td><td>35.00</td><td>155.00</td></tr>
+                <tr><th scope="row">B</th><td>28 m&sup3;</td><td>TRUE</td><td>120.00</td><td>185.00</td><td>192.00</td><td>0.00</td><td>497.00</td><td>24.85</td><td>35.00</td><td>507.15</td></tr>
+                <tr><th scope="row">C</th><td>42 m&sup3;</td><td>FALSE</td><td>120.00</td><td>185.00</td><td>360.00</td><td>224.00</td><td>889.00</td><td>0.00</td><td>35.00</td><td>924.00</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p><strong>What I did:</strong> I split the bill into small steps, spotted the tiered-rate and discount patterns, then wrote pseudocode, drew a flowchart, and checked three test cases by hand.</p>
+          <p><strong>What I learned:</strong></p>
+          <p class="todo">TODO: write one specific insight in your own words.</p>
+        </article>
+
+        <article class="card" id="problem-2">
+          <h3>Learning Task 2, Problem 2: Latin honors eligibility checker</h3>
+          <p class="artifact-meta">Source: Learning Task 2, CCCS 101. Type: algorithm design (pseudocode, flowchart, trace table). Skills: decomposition, guard clauses, nested decision logic, tracing.</p>
+
+          <h4>Decomposition</h4>
+          <ol>
+            <li>Input <code>student_name</code>, <code>gwa</code>, <code>credit_units</code>, <code>failing_count</code>, and <code>has_violation</code>.</li>
+            <li>Check the disqualifying criteria first: GWA above 3.00 or any failing grade.</li>
+            <li>If the record is clean (no violation), map the GWA to a Latin honor.</li>
+            <li>If a violation exists, or the GWA is outside the honors ranges, assign Academic Distinction or Regular Graduation.</li>
+            <li>Assign <code>academic_standing</code> and display the evaluation report.</li>
+          </ol>
+
+          <h4>Pattern recognition and abstraction</h4>
+          <ul>
+            <li><strong>Guard clause:</strong> hard disqualification rules are checked at the top, before any other evaluation.</li>
+            <li><strong>Hierarchical classification:</strong> disqualified, then clean record mapped to Latin honors, otherwise violation record mapped to a standing.</li>
+            <li><strong>Abstraction:</strong> inputs are <code>student_name</code> (string), <code>gwa</code> (float), <code>credit_units</code> (integer), <code>failing_count</code> (integer), and <code>has_violation</code> (boolean); the output is <code>academic_standing</code> (string).</li>
+          </ul>
+
+          <h4>Pseudocode</h4>
+<pre><code>BEGIN AcademicStandingChecker
+  INPUT student_name
+  INPUT gwa
+  INPUT credit_units
+  INPUT failing_count
+  INPUT has_violation
+
+  IF gwa &gt; 3.00 OR failing_count &gt; 0 THEN
+    academic_standing = "Disqualified / Non-Graduating"
+  ELSE
+    IF has_violation == FALSE THEN
+      IF gwa &gt;= 1.00 AND gwa &lt;= 1.20 THEN
+        academic_standing = "Summa Cum Laude"
+      ELSE IF gwa &gt;= 1.21 AND gwa &lt;= 1.45 THEN
+        academic_standing = "Magna Cum Laude"
+      ELSE IF gwa &gt;= 1.46 AND gwa &lt;= 1.75 THEN
+        academic_standing = "Cum Laude"
+      ELSE IF gwa &gt;= 1.76 AND gwa &lt;= 2.00 THEN
+        academic_standing = "Academic Distinction"
+      ELSE
+        academic_standing = "Regular Graduation"
+      END IF
+    ELSE
+      academic_standing = "Regular Graduation"
     END IF
-  END FOR
-  RETURN -1            // target not found
-END FUNCTION
+  END IF
 
-// Worst case: the loop runs n times, so n comparisons.
-// Tracing: list = [4, 9, 2], target = 2  =&gt;  returns 3.
-// Condition check: i &lt;= length(list) &amp;&amp; list[i] != target</code></pre>
-          <p><strong>What I did:</strong> I wrote the steps in plain structured text and traced them by hand with a three-item list. [Replace with your own sentence.]</p>
-          <p><strong>What I learned:</strong> [Write one specific insight, for example: returning -1 only after the loop ends taught me that failure must be handled separately from success.]</p>
-        </article>
-      </div>
-    </section>
+  OUTPUT "Student Name: ", student_name
+  OUTPUT "Academic Standing: ", academic_standing
+END</code></pre>
 
-    <section id="systems-cli" aria-labelledby="sys-title">
-      <h2 id="sys-title">Systems and command line</h2>
-      <div class="grid">
-        <article class="card">
-          <h3>Binary and hexadecimal conversion</h3>
-          <p class="artifact-meta">Source: Data representation laboratory [replace]. Type: worked example (image). Skills: number systems, place value, ASCII.</p>
-          <figure>
-            <img src="assets/images/binary-to-decimal.svg" alt="Eight binary place values from 128 down to 1 above the bits 01001011, with the 64, 8, 2 and 1 positions highlighted, summing to 75, hexadecimal 4B, and the ASCII letter K." width="1000" height="560">
-            <figcaption>Figure 2. Converting 01001011 to decimal by adding only the place values that hold a 1.</figcaption>
+          <figure class="flowchart">
+            <img src="assets/images/latin-honors-flowchart.png" alt="Flowchart of the Latin honors checker. After input, a first decision checks whether GWA is above 3.00 or failing count is above 0, which ends in Disqualified or Non-Graduating. Otherwise, if there is a violation the result is Regular Graduation. With a clean record, successive GWA range checks give Summa Cum Laude, Magna Cum Laude, Cum Laude, Academic Distinction, or Regular Graduation. All paths end by outputting the student name and academic standing." width="1610" height="2048">
+            <figcaption>Figure 2. Flowchart for the Latin honors checker: guard clause first, then violation check, then GWA ranges.</figcaption>
           </figure>
-          <p><strong>What I did:</strong> I converted a byte to decimal, hexadecimal, and a character to see one value in three forms. [Replace with your own sentence.]</p>
-          <p><strong>What I learned:</strong> [Write one specific insight, for example: grouping bits in fours makes hexadecimal quick to read.]</p>
-        </article>
-        <article class="card">
-          <h3>Command-line navigation log</h3>
-          <p class="artifact-meta">Source: Command-line laboratory [replace]. Type: terminal session (text). Skills: file system navigation, safe commands.</p>
-          <figure>
-            <pre><code>$ pwd
-/home/student/FP_Lastname
-$ mkdir evidence
-$ ls -l
-$ cd cccs101-portfolio
-$ git log --oneline</code></pre>
-            <figcaption>Figure 3. Commands used to create the project folder and check the Git history (replace with your own session).</figcaption>
-          </figure>
-          <p><strong>What I did:</strong> I created folders, moved between them, and listed contents with the command line instead of a file manager. [Replace with your own sentence.]</p>
-          <p><strong>What I learned:</strong> [Write one specific insight, for example: the working directory decides where a command acts, so pwd is my first check.]</p>
-        </article>
-      </div>
-    </section>
 
-    <section id="networking-security" aria-labelledby="net-title">
-      <h2 id="net-title">Networking and security</h2>
-      <div class="grid">
-        <article class="card">
-          <h3>Home network map</h3>
-          <p class="artifact-meta">Source: Networking laboratory [replace]. Type: network diagram (image). Skills: IP addressing, DHCP, NAT, topology.</p>
-          <figure>
-            <img src="assets/images/network-home-lan.svg" alt="Network diagram showing the Internet connected to a home router, which connects a laptop by Ethernet and a phone and a printer by Wi-Fi, each with a private 192.168.1.x address." width="1000" height="575">
-            <figcaption>Figure 4. A small home network. The router gives private addresses and shares one public address.</figcaption>
-          </figure>
-          <p><strong>What I did:</strong> I mapped the devices at [a real place you know], labelled their private addresses, and marked where the router does DHCP and NAT. [Replace with your own sentence.]</p>
-          <p><strong>What I learned:</strong> [Write one specific insight, for example: devices inside a LAN share one public IP address because of NAT.]</p>
+          <h4>Trace table</h4>
+          <div class="table-scroll" role="region" aria-labelledby="lh-cap" tabindex="0">
+            <table>
+              <caption id="lh-cap">Trace of three students through the checker</caption>
+              <thead>
+                <tr><th scope="col">Student</th><th scope="col">GWA</th><th scope="col">Credit units</th><th scope="col">Failing count</th><th scope="col">Violation</th><th scope="col">Condition met</th><th scope="col">Academic standing</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Juan</th><td>1.15</td><td>120</td><td>0</td><td>FALSE</td><td>Clean record and GWA 1.00-1.20</td><td>Summa Cum Laude</td></tr>
+                <tr><th scope="row">Hanz</th><td>1.60</td><td>120</td><td>0</td><td>FALSE</td><td>Clean record and GWA 1.46-1.75</td><td>Cum Laude</td></tr>
+                <tr><th scope="row">Louie</th><td>2.50</td><td>120</td><td>0</td><td>TRUE</td><td>Has violation, GWA 2.01-3.00</td><td>Regular Graduation</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p><strong>What I did:</strong> I put the disqualifying rules first as a guard clause, then used nested decisions to separate clean records from records with a violation, and traced three students through the logic.</p>
+          <p><strong>What I learned:</strong></p>
+          <p class="todo">TODO: write one specific insight in your own words.</p>
         </article>
-        <article class="card">
-          <h3>Account security checklist</h3>
-          <p class="artifact-meta">Source: Cybersecurity activity [replace]. Type: checklist (text). Skills: authentication, risk assessment, safe habits.</p>
-          <figure>
-            <ul>
-              <li>Unique passphrase of 14 or more characters for each important account</li>
-              <li>Multi-factor authentication turned on for email and social media</li>
-              <li>Software updates installed within a week</li>
-              <li>Links checked before clicking: sender, domain, urgency</li>
-            </ul>
-            <figcaption>Figure 5. Personal security checklist (replace with the one you actually made).</figcaption>
-          </figure>
-          <p><strong>What I did:</strong> I audited my own accounts against this list and fixed the ones that failed. [Replace with your own sentence.]</p>
-          <p><strong>What I learned:</strong> [Write one specific insight, for example: a long passphrase protects better than a short complex password.]</p>
-        </article>
+
       </div>
     </section>
   </main>
