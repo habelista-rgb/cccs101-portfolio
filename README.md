@@ -2,8 +2,8 @@
 
 **Student:** [Hanz Andrei Belista]
 **Section:** [BSCS 1B]
-**GitHub repository:** https://github.com/your-username/cccs101-portfolio
-**Live site:** https://your-username.github.io/cccs101-portfolio/
+**GitHub repository:** https://github.com/habelista-rgb/cccs101-portfolio.git
+**Live site:**  https://habelista-rgb.github.io/cccs101-portfolio/
 
 ## Pages
 
